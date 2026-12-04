@@ -55,6 +55,16 @@ def is_draw(board):
     return winner(board) is None and all(cell != " " for cell in board)
 
 
+def game_status(board):
+    """Summarize a validated board as won, draw, or in progress."""
+    win = winner(board)
+    if win:
+        return {"state": "won", "winner": win, "line": winner_line(board)}
+    if is_draw(board):
+        return {"state": "draw", "winner": None, "line": None}
+    return {"state": "in_progress", "winner": None, "line": None}
+
+
 def available_moves(board):
     validate(board)
     return [index for index, cell in enumerate(board) if cell == " "]
