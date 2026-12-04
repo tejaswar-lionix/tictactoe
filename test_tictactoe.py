@@ -201,5 +201,48 @@ class FromTextTests(unittest.TestCase):
             from_text("XO")
 
 
+class GameStatusTests(unittest.TestCase):
+    def test_x_win(self):
+        from tictactoe import game_status
+
+        board = ["X", "X", "X", "O", "O", " ", " ", " ", " "]
+        self.assertEqual(
+            game_status(board),
+            {"state": "won", "winner": "X", "line": (0, 1, 2)},
+        )
+
+    def test_o_win(self):
+        from tictactoe import game_status
+
+        board = ["O", "X", " ", "O", "X", " ", "O", " ", " "]
+        self.assertEqual(
+            game_status(board),
+            {"state": "won", "winner": "O", "line": (0, 3, 6)},
+        )
+
+    def test_draw(self):
+        from tictactoe import game_status
+
+        board = ["X", "O", "X", "X", "O", "O", "O", "X", "X"]
+        self.assertEqual(
+            game_status(board),
+            {"state": "draw", "winner": None, "line": None},
+        )
+
+    def test_in_progress(self):
+        from tictactoe import game_status
+
+        self.assertEqual(
+            game_status(new_board()),
+            {"state": "in_progress", "winner": None, "line": None},
+        )
+
+    def test_invalid_board_raises(self):
+        from tictactoe import game_status
+
+        with self.assertRaises(ValueError):
+            game_status(["X"])
+
+
 if __name__ == "__main__":
     unittest.main()

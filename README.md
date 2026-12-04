@@ -19,6 +19,7 @@ python3 -c "from tictactoe import *; print(evaluate(['X', 'X', 'X', 'O', 'O', ' 
 - Replay move sequences with replay(moves, first)
 - Winning line lookup with winner_line(board)
 - Heuristic scoring with evaluate(board, mark)
+- Game status summaries with game_status(board)
 
 ## Tests
 
